@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Astro-Spin</title>
+    <style>
+        body { margin: 0; overflow: hidden; background: #000; font-family: 'Courier New', Courier, monospace; }
+        canvas { display: block; width: 100vw; height: 100vh; }
+        #ui {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            color: #0ff; text-align: center; pointer-events: none;
+        }
+        #countdown { font-size: 100px; text-shadow: 0 0 20px #0ff; }
+        #score { position: absolute; top: 20px; left: 20px; color: #0ff; font-size: 24px; }
+        
+        /* The Game Over Printout */
+        #gameOverScreen { 
+            display: none; 
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            color: #ff3300; text-align: center;
+            background: rgba(0,0,0,0.85); padding: 50px;
+            border: 5px solid #ff3300; box-shadow: 0 0 50px #ff3300;
+            z-index: 100;
+        }
+        #gameOverScreen h1 { font-size: 70px; margin: 0; }
+        button { 
+            background: #ff3300; border: none; color: white; 
+            padding: 15px 30px; cursor: pointer; font-size: 20px; margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div id="score">Distance: 0m</div>
+    <div id="ui"><div id="countdown"></div></div>
+    
+    <div id="gameOverScreen">
+        <h1>GAME OVER</h1>
+        <p id="finalScore" style="color:white"></p>
+        <button onclick="resetGame()">RESTART MISSION</button>
+    </div>
+
+    <canvas id="glCanvas"></canvas>
+    <!-- Matrix library is required for 3D math -->
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/gl-matrix/2.8.1/gl-matrix-min.js"></script>
+    <script src="astrospin.js"></script>
+</body>
+</html>
+
